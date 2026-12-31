@@ -21,12 +21,18 @@
 ## Requirements
 
 - A Mac with Apple silicon and macOS 26 or later
-- Xcode 26 or later, to build it
 - OPPO Enco Air5 Pro, paired in Bluetooth settings. Other earbuds are not supported.
 
 ## Install
 
-There is no download yet, so build it yourself:
+1. Download the DMG from [Releases](https://github.com/lazyshrey/encore/releases/latest), open it, and drag Encore into Applications.
+2. Open Encore. macOS blocks it the first time, because the app is not notarized by Apple.
+3. Go to System Settings > Privacy & Security, scroll down, and click **Open Anyway**.
+4. Allow Bluetooth when macOS asks.
+
+### Build it yourself
+
+This needs Xcode 26 or later.
 
 ```sh
 git clone https://github.com/lazyshrey/encore.git
@@ -34,7 +40,7 @@ cd encore
 scripts/build-app.sh --install
 ```
 
-This builds Encore and puts it in your Applications folder. Without `--install`, the app stays in `build/Encore.app`.
+This builds Encore and puts it in your Applications folder. Without `--install`, the app stays in `build/Encore.app`. `scripts/build-dmg.sh` makes the DMG.
 
 The build is signed ad hoc, so macOS may ask for Bluetooth access again after each rebuild. Set `SIGN_IDENTITY` to sign with your own certificate.
 
@@ -70,9 +76,9 @@ swift test    # needs no earbuds
 | `Sources/Engine` | The Bluetooth streaming engine and the settings channel |
 | `Sources/CLHDC`, `CLDAC`, `CSBC` | Codec libraries |
 | `Driver` | The virtual audio device |
-| `Resources` | Icons and 3D models |
+| `Resources` | Icons, 3D models and the DMG artwork |
 | `Tests` | Unit tests, with a simulator that stands in for the earbuds |
-| `scripts` | Builds the app and its icon |
+| `scripts` | Builds the app, its icon and the DMG |
 | `tools/models` | Generates the 3D models |
 
 ## Credits
